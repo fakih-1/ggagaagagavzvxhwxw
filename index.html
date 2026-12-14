@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#147d64">
+  <meta name="description" content="AbsensiKu — dashboard kehadiran sederhana untuk kelas, komunitas, dan tim kecil.">
+  <title>AbsensiKu — Dashboard Kehadiran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
+        <div><strong>Absensi<span>Ku</span></strong><small>Ruang kerja kehadiran</small></div>
+      </div>
+
+      <div class="sidebar-label">Menu utama</div>
+      <nav class="sidebar-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-scroll="dashboard" type="button"><span class="nav-icon">⌂</span> Dashboard</button>
+        <button class="nav-item" data-scroll="members" type="button"><span class="nav-icon">◎</span> Anggota</button>
+        <button class="nav-item" data-scroll="guide" type="button"><span class="nav-icon">?</span> Panduan singkat</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-note">
+          <span class="mini-note-icon">✦</span>
+          <div><strong>Rapi setiap hari</strong><p>Catat kehadiran, simpan progres.</p></div>
+        </div>
+        <div class="profile-chip"><div class="avatar avatar-user">WP</div><div><strong>Workspace pribadi</strong><span>Administrator</span></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Ruang kerja</span><b>/</b><strong>Absensi harian</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Ubah tema">◐</button>
+          <div class="topbar-date"><span class="status-dot"></span><span id="topbarDate">Data tersimpan otomatis</span></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="hero-section">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span><span id="heroDate">SENIN, 15 DESEMBER 2026</span></div>
+            <h1>Atur kehadiran<br><em>tanpa ribet.</em></h1>
+            <p class="hero-copy">Pilih tanggal, lalu tandai status setiap anggota.<br class="desktop-only"> Semua data tersimpan rapi di satu tempat.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="button button-primary" id="addMemberHero" type="button"><span>＋</span> Tambah anggota</button>
+            <span class="saved-hint"><span class="saved-icon">✓</span> Autosave aktif</span>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Ringkasan kehadiran">
+          <article class="stat-card stat-total"><div class="stat-icon">◎</div><div><span>Total anggota</span><strong data-stat="total">0</strong><small>orang terdaftar</small></div><div class="stat-accent"></div></article>
+          <article class="stat-card stat-present"><div class="stat-icon">✓</div><div><span>Hadir</span><strong data-stat="hadir">0</strong><small><b data-percent="hadir">0%</b> dari total</small></div><div class="stat-accent"></div></article>
+          <article class="stat-card stat-permission"><div class="stat-icon">↗</div><div><span>Izin</span><strong data-stat="izin">0</strong><small><b data-percent="izin">0%</b> dari total</small></div><div class="stat-accent"></div></article>
+          <article class="stat-card stat-sick"><div class="stat-icon">＋</div><div><span>Sakit</span><strong data-stat="sakit">0</strong><small><b data-percent="sakit">0%</b> dari total</small></div><div class="stat-accent"></div></article>
+          <article class="stat-card stat-absent"><div class="stat-icon">—</div><div><span>Alpa</span><strong data-stat="alpa">0</strong><small><b data-percent="alpa">0%</b> dari total</small></div><div class="stat-accent"></div></article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel dates-panel" id="dates">
+            <div class="panel-heading">
+              <div><span class="panel-kicker">KALENDER</span><h2>Tanggal absensi</h2></div>
+              <button class="circle-button" id="addDateButton" type="button" aria-label="Tambah tanggal">＋</button>
+            </div>
+            <p class="panel-description">Pilih tanggal untuk mulai mencatat kehadiran.</p>
+            <div class="date-list" id="dateList" aria-live="polite"></div>
+            <div class="date-tip"><span>i</span><p>Gunakan satu tanggal untuk satu sesi absensi. Kamu bebas menambah tanggal baru kapan saja.</p></div>
+          </article>
+
+          <article class="panel attendance-panel" id="attendance">
+            <div class="attendance-header">
+              <div><span class="panel-kicker">DAFTAR KEHADIRAN</span><h2 id="attendanceTitle">Memuat data...</h2></div>
+              <div class="attendance-meta"><span class="live-pulse"></span><span id="attendanceMeta">0 anggota</span></div>
+            </div>
+            <div class="table-toolbar">
+              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama anggota..." autocomplete="off"></label>
+              <label class="filter-box"><span>Status:</span><select id="statusFilter"><option value="all">Semua</option><option value="Hadir">Hadir</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option><option value="Alpa">Alpa</option></select></label>
+            </div>
+            <div class="table-scroll">
+              <table class="attendance-table">
+                <thead><tr><th class="number-col">No.</th><th>Nama anggota</th><th>Status kehadiran</th><th class="updated-col">Terakhir diubah</th><th class="action-col"><span class="sr-only">Aksi</span></th></tr></thead>
+                <tbody id="attendanceBody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="attendanceEmpty"><div class="empty-icon">◌</div><h3 id="emptyTitle">Belum ada anggota</h3><p id="emptyCopy">Tambahkan anggota untuk mulai mencatat kehadiran.</p><button class="button button-secondary" id="addMemberEmpty" type="button">＋ Tambah anggota</button></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel members-panel" id="members">
+          <div class="panel-heading members-heading">
+            <div><span class="panel-kicker">DIRECTORY</span><h2>Daftar anggota</h2><p class="panel-description">Kelola nama yang muncul di setiap daftar absensi.</p></div>
+            <button class="button button-secondary" id="addMemberButton" type="button"><span>＋</span> Tambah anggota</button>
+          </div>
+          <div class="members-list" id="membersList"></div>
+        </section>
+
+        <section class="guide-section" id="guide">
+          <div class="guide-intro"><span class="panel-kicker">MULAI DI SINI</span><h2>Tiga langkah, selesai.</h2><p>AbsensiKu sengaja dibuat sederhana supaya kamu bisa fokus belajar alur aplikasi web.</p></div>
+          <div class="guide-steps"><div class="guide-step"><div class="step-number">01</div><div><strong>Tambah anggota</strong><p>Masukkan nama orang yang akan dicatat.</p></div></div><div class="guide-step"><div class="step-number">02</div><div><strong>Pilih tanggal</strong><p>Buat sesi absensi baru dari kartu kalender.</p></div></div><div class="guide-step"><div class="step-number">03</div><div><strong>Tandai status</strong><p>Klik dropdown status; perubahan tersimpan otomatis.</p></div></div></div>
+        </section>
+
+        <footer class="footer"><span>AbsensiKu <b>•</b> ruang kerja kehadiran yang rapi</span><span>HTML <b>·</b> CSS <b>·</b> JavaScript <b>·</b> Flask <b>·</b> SQLite</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-card"><button class="modal-close" data-close-modal="memberModal" type="button" aria-label="Tutup">×</button><span class="modal-kicker">DIRECTORY</span><h2 id="memberModalTitle">Tambah anggota</h2><p id="memberModalCopy">Nama ini akan muncul di semua tanggal absensi.</p><form id="memberForm"><label for="memberName">Nama lengkap</label><input id="memberName" name="name" type="text" maxlength="80" placeholder="Contoh: Raka Wijaya" required><div class="form-actions"><button class="button button-ghost" data-close-modal="memberModal" type="button">Batal</button><button class="button button-primary" type="submit" id="memberSubmit">Simpan anggota</button></div></form></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="dateModal" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle">
+    <div class="modal-card"><button class="modal-close" data-close-modal="dateModal" type="button" aria-label="Tutup">×</button><span class="modal-kicker">KALENDER</span><h2 id="dateModalTitle">Tambah tanggal</h2><p>Tanggal baru akan otomatis memiliki status Alpa sampai kamu mengubahnya.</p><form id="dateForm"><label for="dateValue">Tanggal absensi</label><input id="dateValue" name="date" type="date" required><div class="form-actions"><button class="button button-ghost" data-close-modal="dateModal" type="button">Batal</button><button class="button button-primary" type="submit">Simpan tanggal</button></div></form></div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"><span class="toast-mark">✓</span><div><strong id="toastTitle">Berhasil</strong><p id="toastMessage"></p></div><button id="toastClose" type="button" aria-label="Tutup notifikasi">×</button></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
